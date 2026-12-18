@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>繁中字體比較 · Noa Midnight</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+Sung+HK&family=Huninn&family=Iansui&family=LXGW+WenKai+TC&family=Noto+Sans+TC&family=Spectral&display=swap">
+<style>
+  :root {
+    color-scheme: dark;
+    font-family: system-ui, sans-serif;
+    color: #e1e5f6;
+    background: #101527;
+  }
+  body { max-width: 58rem; margin: auto; padding: 2rem 1rem; }
+  h1 { margin: 0 0 1.25rem; font-size: 1.6rem; }
+  h2 { margin: 0 0 .6rem; font-size: .9rem; color: #c7bcff; }
+  label { display: block; margin-bottom: .4rem; }
+  textarea { box-sizing: border-box; width: 100%; padding: .7rem; }
+  textarea, select {
+    font: inherit;
+    color: inherit;
+    background: #1b213b;
+    border: 1px solid #58628b;
+    border-radius: .4rem;
+  }
+  .size { margin: .75rem 0 1rem; display: flex; gap: .65rem; align-items: center; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: .8rem; }
+  section { border: 1px solid #41496e; border-radius: .6rem; padding: .9rem; background: #15192e; }
+  .sample {
+    font-family: "Spectral", var(--chinese), "Noto Sans TC", sans-serif;
+    font-size: var(--size, 16px);
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin: 0;
+  }
+</style>
+<main>
+  <h1>繁中字體比較</h1>
+  <label for="message">共用試讀文字</label>
+  <textarea id="message" rows="2">今晚要一起看月夜水鏡嗎？我晚點回到語音。
+Moonlit Chat · 22:18</textarea>
+  <label class="size" for="size">試讀字級
+    <select id="size">
+      <option value="14">14 px</option>
+      <option value="16" selected>16 px</option>
+      <option value="20">20 px</option>
+      <option value="24">24 px</option>
+    </select>
+  </label>
+  <div class="cards">
+    <section style="--chinese: 'Noto Sans TC'"><h2>對照 · 思源黑體</h2><p class="sample"></p></section>
+    <section style="--chinese: 'Huninn'"><h2>C · 粉圓</h2><p class="sample"></p></section>
+    <section style="--chinese: 'Iansui'"><h2>D · 芫荽</h2><p class="sample"></p></section>
+    <section style="--chinese: 'LXGW WenKai TC'"><h2>E · 霞鶩文楷 TC</h2><p class="sample"></p></section>
+    <section lang="zh-Hant-HK" style="--chinese: 'Chiron Sung HK'"><h2>F · 昭源宋體</h2><p class="sample"></p></section>
+  </div>
+</main>
+<script>
+  const input = document.querySelector("#message");
+  const size = document.querySelector("#size");
+  const samples = document.querySelectorAll(".sample");
+  function updateSamples() {
+    for (const sample of samples) sample.textContent = input.value;
+    document.documentElement.style.setProperty("--size", size.value + "px");
+  }
+  input.addEventListener("input", updateSamples);
+  size.addEventListener("change", updateSamples);
+  updateSamples();
+</script>
+</html>

@@ -1,0 +1,79 @@
+/**
+ * @name Noa Midnight
+ * @description 藍紫夜色背景、淡紫與冰藍色介面、Spectral、霞鶩文楷 TC 和 JetBrains Mono。
+ * @version 1.6.0
+ * @mode dark
+ * @image "wallpaper.jpg"
+ * @resolution 100%
+ */
+
+@font-face {
+  font-family: "Noa Spectral WenKai";
+  src: url("fonts/NoaSpectralWenKai-Regular.ttf");
+}
+
+@font-face {
+  font-family: "Noa Spectral WenKai";
+  src: url("fonts/NoaSpectralWenKai-Italic.ttf");
+}
+
+@font-face {
+  font-family: "Noa Spectral WenKai";
+  src: url("fonts/NoaSpectralWenKai-Bold.ttf");
+}
+
+@font-face {
+  font-family: "Noa Spectral WenKai";
+  src: url("fonts/NoaSpectralWenKai-BoldItalic.ttf");
+}
+
+@font-face {
+  font-family: "gg sans";
+  src: local("Noa Spectral WenKai");
+}
+
+@font-face {
+  font-family: "gg sans mono";
+  src: local("JetBrains Mono");
+}
+
+:root {
+  --app-frame-background: transparent;
+  --bg-primary: #10152724;
+  --bg-secondary: #0e12254f;
+  --bg-tertiary: #0a0d1c20;
+  --bg-elevated: #1b2038;
+  --modal-background: #15192e;
+  --channeltextarea-background: #1b213b;
+  --accent-color: #bcafff;
+  --text-link: #a9d7ff;
+  --mention-foreground: #e2d8ff;
+  --mention-background: #8b72dc42;
+  --focus-primary: #a9d7ff;
+  --ui-border-color: #41496e;
+  --text-1: #f4f4ff;
+  --text-2: #e1e5f6;
+  --text-3: #c7cde5;
+  --text-4: #a1a9ca;
+  --radius-scale: 1.12;
+
+  --background-modifier-hover: #6886b62e;
+  --background-modifier-active: #8067bd4f;
+  --background-modifier-selected: #8c75ca64;
+}
+
+@shader background {
+  @fragment
+  fn main(@builtin(position) position: vec4f) -> @location(0) vec4f {
+    let size = max(sunbird.resolution, vec2f(1.0));
+    let screen = position.xy / size;
+    let art = sunbird_image(sunbird_cover(position.xy)).rgb;
+
+    let navy = vec3f(0.039, 0.052, 0.110);
+    let violet = vec3f(0.082, 0.064, 0.150);
+    let tint = mix(navy, violet, screen.x);
+    let edge = smoothstep(0.28, 0.72, length(screen - vec2f(0.55, 0.48)));
+    let visibility = mix(0.50, 0.28, edge);
+    return vec4f(mix(tint, art, visibility), 1.0);
+  }
+}
